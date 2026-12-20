@@ -2624,6 +2624,23 @@ reproposed. Lift it when svelte-check ships tsgo support, not before.
 `nodemailer` 10 cut `Transporter`'s second type argument (the options type); it
 takes only `SentMessageInfo` now.
 
+### `@vite-pwa/sveltekit` is held at 1
+
+Version 2 imports `findPackageJSON` from `node:module`, which Bun does not
+implement (1.5.0 still lacks it): `vite.config.ts` fails to load and every
+`svelte-kit sync` dies. `.github/renovate.json` caps it below 2; lift the cap
+once `bun -e "import {findPackageJSON} from 'node:module'"` works.
+
+### Paraglide writes its output to disk
+
+Paraglide 3 made Vite's default `outputStructure` `virtual-modules`, which
+writes nothing to `src/lib/paraglide`. `bun test`, `svelte-check` and the
+`gen:paraglide` CLI all read those files, so `vite.config.ts` sets
+`message-modules`, the old default. The CLI compile fetches its inlang plugins
+from `cdn.jsdelivr.net` (`project.inlang/settings.json`): with that host blocked
+it "succeeds" and writes no messages, and every type check and i18n test then
+fails.
+
 ### Vale runs the built-in style only
 
 `docs/` and `README.md` go through Vale's own `Vale` style: spelling and

@@ -40,6 +40,9 @@ export default defineConfig({
 			project: "./project.inlang",
 			outdir: "./src/lib/paraglide",
 			strategy: ["localStorage", "cookie", "baseLocale"],
+			// Paraglide 3 defaults Vite to virtual modules; bun test, svelte-check and
+			// the CLI read the files on disk.
+			outputStructure: "message-modules",
 		}),
 		tailwindcss(),
 		sveltekit({
