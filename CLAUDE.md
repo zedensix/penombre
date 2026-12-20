@@ -1312,6 +1312,11 @@ file leaks into every file that runs after it. Two consequences:
 - A suite that calls `mockReturnValue` (not `...Once`) on a shared mock must
   restore it in `afterAll`, or it reconfigures everything downstream.
 
+Under Bun 1.5, `spyOn(namespace, "Export")` on a module that `mock.module`
+replaced no longer reaches the modules that import it. Make the mocked export
+itself a `mock()` and reconfigure it in place (`mockImplementation`, then
+`mockReset`), as `test.setup.ts` does for `StorageService`.
+
 Prefer stubbing a method on the instance under test over mocking a module. A
 file that must mock one keeps the real exports and puts them back in `afterAll`
 (`storage/service.test.ts` with `./driver`): its fake driver answered every

@@ -96,11 +96,16 @@ mock.module("#lib/logger.js", () => ({
 	},
 }));
 
+// A mock function, so a test configures the constructor in place: under Bun
+// 1.5 a spyOn that replaces a mocked module's export never reaches importers.
 mock.module("#lib/server/services/storage/index.js", () => ({
-	StorageService: {
-		getAvailableStorageSize: mock(() => 1_073_741_824),
-		getAdminStoragePath: mock(() => "/tmp/penombre-test-storage"),
-	},
+	StorageService: Object.assign(
+		mock(function StorageService() {}),
+		{
+			getAvailableStorageSize: mock(() => 1_073_741_824),
+			getAdminStoragePath: mock(() => "/tmp/penombre-test-storage"),
+		},
+	),
 }));
 
 // Chainable mock query builder for Drizzle ORM

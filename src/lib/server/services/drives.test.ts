@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, spyOn, test } from "bun:test";
+import { beforeEach, describe, expect, type Mock, spyOn, test } from "bun:test";
 
 import type { Database } from "#lib/server/db/index.js";
 import * as dbModule from "#lib/server/db/index.js";
@@ -330,9 +330,10 @@ describe("driveStorage", () => {
 			.values({ id: "owner", name: "Owner", email: "owner@x.test" });
 		const made: unknown[][] = [];
 		const getDb = spyOn(dbModule, "getDb").mockReturnValue(database);
-		const constructed = spyOn(
-			storageIndex,
-			"StorageService",
+		const constructed = (
+			storageIndex.StorageService as unknown as Mock<
+				(...args: never) => unknown
+			>
 		).mockImplementation(function (...args: unknown[]) {
 			made.push(args);
 			return { ensureUserDirectory: async () => made.push(["mkdir"]) };
@@ -346,7 +347,7 @@ describe("driveStorage", () => {
 			expect(made[1]).toEqual(["mkdir"]);
 		} finally {
 			getDb.mockRestore();
-			constructed.mockRestore();
+			constructed.mockReset();
 		}
 	});
 });

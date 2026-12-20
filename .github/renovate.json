@@ -75,6 +75,15 @@
 			],
 			"groupName": "Go toolchain",
 			"groupSlug": "go-toolchain"
+		},
+		{
+			"description": "Bun is pinned in mise.toml, package.json's packageManager and the Dockerfile; they must move together",
+			"matchDepNames": [
+				"bun",
+				"oven/bun"
+			],
+			"groupName": "Bun runtime",
+			"groupSlug": "bun-runtime"
 		}
 	],
 	"bun": {
