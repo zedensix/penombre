@@ -20,6 +20,13 @@
 			"allowedVersions": "<2"
 		},
 		{
+			"description": "prosemirror-view 1.44 ignores Home/End after a click; held by package.json's overrides",
+			"matchPackageNames": [
+				"prosemirror-view"
+			],
+			"allowedVersions": "<1.44"
+		},
+		{
 			"matchUpdateTypes": [
 				"pin",
 				"digest"

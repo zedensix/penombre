@@ -2764,6 +2764,12 @@ and suggesting mode silently deleted text; a nested `prosemirror-view` failed
 `svelte-check`. Delete the nested `<pkg>/prosemirror-*` entries from `bun.lock`
 and reinstall; `bun install --frozen-lockfile` accepts the result.
 
+**prosemirror-view is held at 1.43** (`overrides` in `package.json`, capped in
+`.github/renovate.json`). From 1.44.0 a caret placed by a click ignores `Home`
+and `End` in Chromium, reproduced on a bare editor with no plugins; the office
+suggestions E2E caught it as a deletion struck in the wrong place. Lift the cap
+once a bare 1.44+ editor moves the caret on `Home` after a click.
+
 The `{#if browser}` guard in the edit route stays regardless: `createEditor`
 parses its initial HTML with `DOMParser` at construction, so it throws "Unable
 to find browser Document" during SSR.
