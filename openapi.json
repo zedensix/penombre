@@ -6036,7 +6036,60 @@
 		"/api/v1/auth/api-key/list": {
 			"get": {
 				"description": "List all API keys for the authenticated user or for a specific organization",
-				"parameters": [],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "configId",
+						"schema": {
+							"description": "Filter by configuration ID. If not provided, returns keys from all configurations.",
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "organizationId",
+						"schema": {
+							"description": "Organization ID to list keys for. If provided, returns organization-owned keys. If not provided, returns user-owned keys.",
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "limit",
+						"schema": {
+							"description": "The number of API keys to return",
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "offset",
+						"schema": {
+							"description": "The offset to start from",
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "sortBy",
+						"schema": {
+							"description": "The field to sort by (e.g., createdAt, name, expiresAt)",
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "sortDirection",
+						"schema": {
+							"description": "The direction to sort by",
+							"enum": [
+								"asc",
+								"desc"
+							],
+							"type": "string"
+						}
+					}
+				],
 				"responses": {
 					"200": {
 						"content": {
@@ -6612,6 +6665,55 @@
 			"get": {
 				"parameters": [
 					{
+						"in": "query",
+						"name": "code",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "error",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "device_id",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "error_description",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "state",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "user",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "iss",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
 						"in": "path",
 						"name": "id",
 						"required": true,
@@ -6729,6 +6831,55 @@
 			},
 			"post": {
 				"parameters": [
+					{
+						"in": "query",
+						"name": "code",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "error",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "device_id",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "error_description",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "state",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "user",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "iss",
+						"schema": {
+							"type": "string"
+						}
+					},
 					{
 						"in": "path",
 						"name": "id",
@@ -8274,6 +8425,7 @@
 												"expired_token",
 												"access_denied",
 												"invalid_request",
+												"invalid_client",
 												"invalid_grant"
 											],
 											"type": "string"
@@ -9915,7 +10067,24 @@
 			"get": {
 				"description": "Get the current session",
 				"operationId": "getSession",
-				"parameters": [],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "disableCookieCache",
+						"schema": {
+							"description": "Disable cookie cache and fetch session from database",
+							"type": "boolean"
+						}
+					},
+					{
+						"in": "query",
+						"name": "disableRefresh",
+						"schema": {
+							"description": "Disable session refresh. Useful for checking session status, without updating the session",
+							"type": "boolean"
+						}
+					}
+				],
 				"responses": {
 					"200": {
 						"content": {
@@ -10051,7 +10220,24 @@
 			"post": {
 				"description": "Get the current session",
 				"operationId": "getSessionPost",
-				"parameters": [],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "disableCookieCache",
+						"schema": {
+							"description": "Disable cookie cache and fetch session from database",
+							"type": "boolean"
+						}
+					},
+					{
+						"in": "query",
+						"name": "disableRefresh",
+						"schema": {
+							"description": "Disable session refresh. Useful for checking session status, without updating the session",
+							"type": "boolean"
+						}
+					}
+				],
 				"requestBody": {
 					"content": {
 						"application/json": {
@@ -12625,7 +12811,15 @@
 			"post": {
 				"description": "Reset the password for a user",
 				"operationId": "resetPassword",
-				"parameters": [],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "token",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
 				"requestBody": {
 					"content": {
 						"application/json": {

@@ -49,7 +49,7 @@ function context(namedPaths: boolean) {
 }
 
 const ops = (namedPaths: boolean) =>
-	new FolderOperations(context(namedPaths), {} as ThumbnailService);
+	new FolderOperations(context(namedPaths), {} as unknown as ThumbnailService);
 
 async function pathOf(id: string) {
 	const [row] = await db

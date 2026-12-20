@@ -36,7 +36,7 @@ beforeEach(async () => {
 		volumeId: null,
 		db,
 	} as unknown as StorageContext;
-	ops = new FolderOperations(ctx, {} as ThumbnailService);
+	ops = new FolderOperations(ctx, {} as unknown as ThumbnailService);
 	await folder("docs", "Docs", null);
 	await folder("plans", "Docs/Plans", "docs");
 	// A transfer before 1.8.59 parented rows under a path that is no folder:

@@ -1831,7 +1831,14 @@ export interface paths {
 		/** @description List all API keys for the authenticated user or for a specific organization */
 		get: {
 			parameters: {
-				query?: never;
+				query?: {
+					configId?: string;
+					organizationId?: string;
+					limit?: number;
+					offset?: number;
+					sortBy?: string;
+					sortDirection?: "asc" | "desc";
+				};
 				header?: never;
 				path?: never;
 				cookie?: never;
@@ -2198,7 +2205,15 @@ export interface paths {
 		};
 		get: {
 			parameters: {
-				query?: never;
+				query?: {
+					code?: string;
+					error?: string;
+					device_id?: string;
+					error_description?: string;
+					state?: string;
+					user?: string;
+					iss?: string;
+				};
 				header?: never;
 				path: {
 					id: string;
@@ -2278,7 +2293,15 @@ export interface paths {
 		put?: never;
 		post: {
 			parameters: {
-				query?: never;
+				query?: {
+					code?: string;
+					error?: string;
+					device_id?: string;
+					error_description?: string;
+					state?: string;
+					user?: string;
+					iss?: string;
+				};
 				header?: never;
 				path: {
 					id: string;
@@ -3081,6 +3104,7 @@ export interface paths {
 								| "expired_token"
 								| "access_denied"
 								| "invalid_request"
+								| "invalid_client"
 								| "invalid_grant";
 							error_description?: string;
 						};
@@ -19617,7 +19641,10 @@ export interface operations {
 	};
 	getSession: {
 		parameters: {
-			query?: never;
+			query?: {
+				disableCookieCache?: boolean;
+				disableRefresh?: boolean;
+			};
 			header?: never;
 			path?: never;
 			cookie?: never;
@@ -19706,7 +19733,10 @@ export interface operations {
 	};
 	getSessionPost: {
 		parameters: {
-			query?: never;
+			query?: {
+				disableCookieCache?: boolean;
+				disableRefresh?: boolean;
+			};
 			header?: never;
 			path?: never;
 			cookie?: never;
@@ -20764,7 +20794,9 @@ export interface operations {
 	};
 	resetPassword: {
 		parameters: {
-			query?: never;
+			query?: {
+				token?: string;
+			};
 			header?: never;
 			path?: never;
 			cookie?: never;
