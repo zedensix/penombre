@@ -3582,6 +3582,12 @@ runs. Three things hold it together:
 - **The image still ships production `node_modules`**: pdfmake resolves its
   fonts through `createRequire`, and pdfkit reads its metrics from a `__dirname`
   frozen to the build path, neither of which `--compile` embeds.
+- **Under Bun 1.5 a bundled `__dirname` is `/$bunfs/root`**, and the adapter
+  hard-codes the `node` condition. `unicode-properties` (fontkit) then took its
+  `#binary-trie` variant that reads `data.trie` from there, and the image died
+  at boot as an unhealthy container. `embeddedUnicodeTrie` in `vite.config.ts`
+  points it at the embedded one. Smoke-test `./build/server` (with `ORIGIN`)
+  after a Bun bump: `vite preview` and unit tests never load the binary.
 
 There is no `/_health` any more (svelte-smol served it): the image's
 `HEALTHCHECK` is busybox `wget` on `/api/health`.
