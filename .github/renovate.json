@@ -1,43 +1,134 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
 	"rangeStrategy": "pin",
-	"extends": ["config:recommended"],
+	"extends": [
+		"config:recommended"
+	],
 	"packageRules": [
 		{
 			"description": "svelte-check refuses TypeScript 7 until it ships tsgo support",
-			"matchPackageNames": ["typescript"],
+			"matchPackageNames": [
+				"typescript"
+			],
 			"allowedVersions": "<7"
 		},
 		{
-			"matchUpdateTypes": ["pin", "digest"],
+			"description": "@vite-pwa/sveltekit 2 imports node:module's findPackageJSON, which Bun (1.5.0 included) does not have",
+			"matchPackageNames": [
+				"@vite-pwa/sveltekit"
+			],
+			"allowedVersions": "<2"
+		},
+		{
+			"description": "prosemirror-view 1.44 ignores Home/End after a click; held by package.json's overrides",
+			"matchPackageNames": [
+				"prosemirror-view"
+			],
+			"allowedVersions": "<1.44"
+		},
+		{
+			"matchUpdateTypes": [
+				"pin",
+				"digest"
+			],
 			"automerge": true
 		},
 		{
 			"groupName": "Bun & JavaScript Ecosystem",
-			"matchManagers": ["bun", "npm"],
+			"matchManagers": [
+				"bun",
+				"npm"
+			],
 			"groupSlug": "bun-js-monorepo",
-			"matchPackageNames": ["*"]
+			"matchPackageNames": [
+				"*"
+			]
 		},
 		{
 			"groupName": "Docker & Compose Infrastructure",
-			"matchManagers": ["dockerfile", "docker-compose"],
+			"matchManagers": [
+				"dockerfile",
+				"docker-compose"
+			],
 			"groupSlug": "docker-infra",
-			"matchPackageNames": ["*"]
+			"matchPackageNames": [
+				"*"
+			]
 		},
 		{
 			"groupName": "GitHub Actions",
-			"matchManagers": ["github-actions"],
-			"matchPackageNames": ["*"]
+			"matchManagers": [
+				"github-actions"
+			],
+			"matchPackageNames": [
+				"*"
+			]
 		},
 		{
-			"matchDepTypes": ["devDependencies"],
+			"matchDepTypes": [
+				"devDependencies"
+			],
 			"automerge": true,
-			"labels": ["dependencies", "devDependencies"]
+			"labels": [
+				"dependencies",
+				"devDependencies"
+			]
+		},
+		{
+			"description": "The Go toolchain is pinned in mise.toml, go.mod and the Dockerfile; they must move together",
+			"matchDepNames": [
+				"go",
+				"golang"
+			],
+			"groupName": "Go toolchain",
+			"groupSlug": "go-toolchain"
+		},
+		{
+			"description": "Bun is pinned in mise.toml, package.json's packageManager and the Dockerfile; they must move together",
+			"matchDepNames": [
+				"bun",
+				"oven/bun"
+			],
+			"groupName": "Bun runtime",
+			"groupSlug": "bun-runtime"
+		},
+		{
+			"description": "egui, eframe, egui_extras, resvg and fastframe move as one; a fastframe bump must also rebase the zedensix/fastframe tray patch",
+			"matchManagers": [
+				"cargo"
+			],
+			"matchPackageNames": [
+				"eframe",
+				"egui",
+				"egui_extras",
+				"resvg",
+				"fastframe-*"
+			],
+			"groupName": "egui & fastframe",
+			"groupSlug": "egui-fastframe"
+		},
+		{
+			"description": "Compose Multiplatform, Coil and kotlinx-serialization releases track the Kotlin compiler and compileSdk; review them together",
+			"matchManagers": [
+				"gradle"
+			],
+			"matchPackageNames": [
+				"org.jetbrains.compose**",
+				"io.coil-kt.coil3**",
+				"org.jetbrains.kotlinx:kotlinx-serialization**",
+				"org.jetbrains.kotlin**"
+			],
+			"groupName": "Kotlin & Compose",
+			"groupSlug": "kotlin-compose"
 		}
 	],
 	"bun": {
 		"enabled": true
 	},
-	"labels": ["dependencies"],
-	"assignees": ["zedensix"]
+	"labels": [
+		"dependencies"
+	],
+	"assignees": [
+		"zedensix"
+	]
 }

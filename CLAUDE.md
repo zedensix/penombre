@@ -1312,6 +1312,11 @@ file leaks into every file that runs after it. Two consequences:
 - A suite that calls `mockReturnValue` (not `...Once`) on a shared mock must
   restore it in `afterAll`, or it reconfigures everything downstream.
 
+Under Bun 1.5, `spyOn(namespace, "Export")` on a module that `mock.module`
+replaced no longer reaches the modules that import it. Make the mocked export
+itself a `mock()` and reconfigure it in place (`mockImplementation`, then
+`mockReset`), as `test.setup.ts` does for `StorageService`.
+
 Prefer stubbing a method on the instance under test over mocking a module. A
 file that must mock one keeps the real exports and puts them back in `afterAll`
 (`storage/service.test.ts` with `./driver`): its fake driver answered every
@@ -2624,6 +2629,23 @@ reproposed. Lift it when svelte-check ships tsgo support, not before.
 `nodemailer` 10 cut `Transporter`'s second type argument (the options type); it
 takes only `SentMessageInfo` now.
 
+### `@vite-pwa/sveltekit` is held at 1
+
+Version 2 imports `findPackageJSON` from `node:module`, which Bun does not
+implement (1.5.0 still lacks it): `vite.config.ts` fails to load and every
+`svelte-kit sync` dies. `.github/renovate.json` caps it below 2; lift the cap
+once `bun -e "import {findPackageJSON} from 'node:module'"` works.
+
+### Paraglide writes its output to disk
+
+Paraglide 3 made Vite's default `outputStructure` `virtual-modules`, which
+writes nothing to `src/lib/paraglide`. `bun test`, `svelte-check` and the
+`gen:paraglide` CLI all read those files, so `vite.config.ts` sets
+`message-modules`, the old default. The CLI compile fetches its inlang plugins
+from `cdn.jsdelivr.net` (`project.inlang/settings.json`): with that host blocked
+it "succeeds" and writes no messages, and every type check and i18n test then
+fails.
+
 ### Vale runs the built-in style only
 
 `docs/` and `README.md` go through Vale's own `Vale` style: spelling and
@@ -2741,6 +2763,12 @@ so `step instanceof ReplaceStep` in `suggestions.ts` was false for every step
 and suggesting mode silently deleted text; a nested `prosemirror-view` failed
 `svelte-check`. Delete the nested `<pkg>/prosemirror-*` entries from `bun.lock`
 and reinstall; `bun install --frozen-lockfile` accepts the result.
+
+**prosemirror-view is held at 1.43** (`overrides` in `package.json`, capped in
+`.github/renovate.json`). From 1.44.0 a caret placed by a click ignores `Home`
+and `End` in Chromium, reproduced on a bare editor with no plugins; the office
+suggestions E2E caught it as a deletion struck in the wrong place. Lift the cap
+once a bare 1.44+ editor moves the caret on `Home` after a click.
 
 The `{#if browser}` guard in the edit route stays regardless: `createEditor`
 parses its initial HTML with `DOMParser` at construction, so it throws "Unable
@@ -3560,6 +3588,12 @@ runs. Three things hold it together:
 - **The image still ships production `node_modules`**: pdfmake resolves its
   fonts through `createRequire`, and pdfkit reads its metrics from a `__dirname`
   frozen to the build path, neither of which `--compile` embeds.
+- **Under Bun 1.5 a bundled `__dirname` is `/$bunfs/root`**, and the adapter
+  hard-codes the `node` condition. `unicode-properties` (fontkit) then took its
+  `#binary-trie` variant that reads `data.trie` from there, and the image died
+  at boot as an unhealthy container. `embeddedUnicodeTrie` in `vite.config.ts`
+  points it at the embedded one. Smoke-test `./build/server` (with `ORIGIN`)
+  after a Bun bump: `vite preview` and unit tests never load the binary.
 
 There is no `/_health` any more (svelte-smol served it): the image's
 `HEALTHCHECK` is busybox `wget` on `/api/health`.

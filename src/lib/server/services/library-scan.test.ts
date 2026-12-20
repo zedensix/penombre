@@ -307,9 +307,11 @@ describe("with a database", () => {
 		database = migratedSqlite();
 		built = [];
 		watch(spyOn(dbModule, "getDb")).mockReturnValue(database);
-		watch(spyOn(storageIndex, "StorageService")).mockImplementation(function (
-			...args: unknown[]
-		) {
+		const constructor = storageIndex.StorageService as unknown as Mock<
+			(...args: never) => unknown
+		>;
+		restorers.push(() => constructor.mockReset());
+		constructor.mockImplementation(function (...args: unknown[]) {
 			const entry = { args, scanned: false };
 			built.push(entry);
 			return {

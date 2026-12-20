@@ -26,6 +26,18 @@ console.warn = (...args) => {
 	rawWarn(...args);
 };
 
+// The compiled server resolves with the `node` condition, whose `#binary-trie`
+// reads `data.trie` beside a `__dirname` that is the binary's virtual root:
+// every boot died in fontkit. The default variant embeds the trie.
+const embeddedUnicodeTrie = {
+	name: "embedded-unicode-trie",
+	setup(build) {
+		build.onResolve({ filter: /^#binary-trie$/ }, (args) => ({
+			path: `${args.resolveDir}/binaryTrie.browser.js`,
+		}));
+	},
+};
+
 // `config.ts` reads `process.env`, and `bun run dev` hands vite neither
 // `.env` nor a runtime that loads it. The shell still wins.
 for (const [key, value] of Object.entries(
@@ -40,6 +52,9 @@ export default defineConfig({
 			project: "./project.inlang",
 			outdir: "./src/lib/paraglide",
 			strategy: ["localStorage", "cookie", "baseLocale"],
+			// Paraglide 3 defaults Vite to virtual modules; bun test, svelte-check and
+			// the CLI read the files on disk.
+			outputStructure: "message-modules",
 		}),
 		tailwindcss(),
 		sveltekit({
@@ -52,6 +67,7 @@ export default defineConfig({
 			adapter: adapter({
 				buildOptions: {
 					compile: true,
+					plugins: [embeddedUnicodeTrie],
 				},
 			}),
 			// Checked by `csrfHandler` in hooks.server.ts instead.

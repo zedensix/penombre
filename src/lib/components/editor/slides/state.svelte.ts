@@ -604,6 +604,7 @@ export class SlidesEditor {
 	/** The formatting under the caret, or of the first selected box. */
 	currentFormat():
 		(RunStyle & ParagraphStyle & { size: number; level: number }) | null {
+		// oxlint-disable-next-line typescript/no-meaningless-void-operator -- reads the tick so the rune tracks it
 		void this.caretTick;
 		const typed = this.editing ? this.typed() : null;
 		const element = typed?.element ?? this.textTargets[0];

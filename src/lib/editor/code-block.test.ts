@@ -40,7 +40,7 @@ describe("the language picker's list", () => {
 describe("highlighting", () => {
 	interface HighlightState {
 		decorations?: DecorationSet;
-		promises: Promise<void>[];
+		pending: Map<number, Promise<void>>;
 	}
 
 	const highlightOf = (state: EditorState) => {
@@ -55,9 +55,9 @@ describe("highlighting", () => {
 	/** The decorations once the highlighter has loaded, however long that took. */
 	async function decorationsOf(content: NodeJSON[]): Promise<Decoration[]> {
 		const first = highlightOf(editorOver(content).state);
-		await Promise.all(first?.promises ?? []);
+		await Promise.all(first?.pending.values() ?? []);
 		const settled = highlightOf(editorOver(content).state);
-		expect(settled?.promises).toEqual([]);
+		expect(settled?.pending.size).toBe(0);
 		return settled?.decorations?.find() ?? [];
 	}
 
