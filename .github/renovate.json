@@ -84,6 +84,35 @@
 			],
 			"groupName": "Bun runtime",
 			"groupSlug": "bun-runtime"
+		},
+		{
+			"description": "egui, eframe, egui_extras, resvg and fastframe move as one; a fastframe bump must also rebase the zedensix/fastframe tray patch",
+			"matchManagers": [
+				"cargo"
+			],
+			"matchPackageNames": [
+				"eframe",
+				"egui",
+				"egui_extras",
+				"resvg",
+				"fastframe-*"
+			],
+			"groupName": "egui & fastframe",
+			"groupSlug": "egui-fastframe"
+		},
+		{
+			"description": "Compose Multiplatform, Coil and kotlinx-serialization releases track the Kotlin compiler and compileSdk; review them together",
+			"matchManagers": [
+				"gradle"
+			],
+			"matchPackageNames": [
+				"org.jetbrains.compose**",
+				"io.coil-kt.coil3**",
+				"org.jetbrains.kotlinx:kotlinx-serialization**",
+				"org.jetbrains.kotlin**"
+			],
+			"groupName": "Kotlin & Compose",
+			"groupSlug": "kotlin-compose"
 		}
 	],
 	"bun": {
