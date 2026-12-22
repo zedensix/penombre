@@ -198,14 +198,20 @@ fn adding_form(ui: &mut Ui, p: &Palette, adding: &mut Adding<'_>, action: &mut O
                             .desired_width(f32::INFINITY),
                     );
                     if adding.empty {
+                        let subfolder = adding.subfolder.trim().trim_matches('/');
+                        let source = if subfolder.is_empty() {
+                            chosen.to_owned()
+                        } else {
+                            format!("{chosen} / {subfolder}")
+                        };
                         ui.horizontal_wrapped(|ui| {
                             ui.add(Icon::Down.image(p.primary, 15.0));
                             ui.label(
-                                RichText::new(
+                                RichText::new(format!(
                                     "This folder is empty, so the first sync downloads \
-                                     the server's files into it. Nothing on the server \
-                                     is deleted.",
-                                )
+                                     everything in {source} into it. Nothing on the \
+                                     server is deleted.",
+                                ))
                                 .color(p.subtle),
                             );
                         });

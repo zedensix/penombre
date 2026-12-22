@@ -87,10 +87,13 @@ notifications only through Script Editor; allow those.
 
 ## Good to know
 
+- An empty folder pairs with the whole place unless you name a folder under **In
+  the folder**; one that already holds files starts with its own name there, so
+  they don't land loose at the top of the place.
 - Pairing an empty folder is safe: the first sync downloads what the server
-  holds into it and deletes nothing on the server. The app says so before you
-  add it. Emptying a folder that already synced is another matter: rclone
-  refuses a sync that would delete more than half of a side.
+  holds into it and deletes nothing on the server. The app says what it will
+  download before you add it. Emptying a folder that already synced is another
+  matter: rclone refuses a sync that would delete more than half of a side.
 - A file that keeps failing makes each later sync of its folder a full
   comparison until it goes through. Fix the cause, a file too large for your
   reverse proxy for example (see [Reverse proxy](reverse-proxy.md)), and it

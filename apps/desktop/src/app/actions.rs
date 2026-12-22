@@ -38,12 +38,10 @@ impl App {
             let _ = tx.send(places::fetch(&server, &key));
             wake.wake();
         });
+        let empty = is_empty(&local);
         self.adding = Some(AddState {
-            empty: is_empty(&local),
-            subfolder: local
-                .file_name()
-                .map(|name| name.to_string_lossy().into_owned())
-                .unwrap_or_default(),
+            empty,
+            subfolder: default_subfolder(&local, empty),
             local,
             places: None,
             reply,
@@ -293,6 +291,18 @@ impl App {
             self.set_pairs(pairs);
         }
     }
+}
+
+/// An empty folder is there to receive the whole place; one with files gets a
+/// folder of its own, so they don't land loose at the top of the place.
+fn default_subfolder(local: &Path, empty: bool) -> String {
+    if empty {
+        return String::new();
+    }
+    local
+        .file_name()
+        .map(|name| name.to_string_lossy().into_owned())
+        .unwrap_or_default()
 }
 
 /// A folder synced with `place`, or with a subfolder of it when one is named.

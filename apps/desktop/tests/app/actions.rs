@@ -26,6 +26,13 @@ fn a_subfolder_is_trimmed_into_the_remote_path_and_the_label() {
 }
 
 #[test]
+fn an_empty_folder_defaults_to_the_whole_place_and_a_full_one_to_its_own_name() {
+    let local = Path::new("/Users/me/Music");
+    assert_eq!(default_subfolder(local, true), "");
+    assert_eq!(default_subfolder(local, false), "Music");
+}
+
+#[test]
 fn only_a_folder_strictly_inside_the_pair_can_be_excluded() {
     let root = Path::new("/Users/me/Penombre");
     assert_eq!(
