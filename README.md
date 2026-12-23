@@ -73,8 +73,8 @@ server to run alongside it. PostgreSQL stays supported the day you outgrow that.
 
 ### Documents
 
-- **Documents, sheets and decks** in the browser, stored as plain HTML, CSV and
-  Markdown files — no private format.
+- **Documents, sheets and decks** in the browser, saved as `.docx`, `.xlsx` and
+  `.pptx` files, no private format.
   [Documents](https://zedensix.com/penombre/docs/documents)
 - **Word, Excel and PowerPoint edited in place** — the original file is kept,
   only the text you changed is written back.
