@@ -23,12 +23,12 @@ egui_extras = { version = "=0.36.2", default-features = false, features = [
 	"svg",
 ] }
 # Same revision spotifast builds with; move them together.
-fastframe-fonts = { git = "https://github.com/crmne/fastframe", tag = "v0.1.7" }
-fastframe-icons = { git = "https://github.com/crmne/fastframe", tag = "v0.1.7" }
-fastframe-log = { git = "https://github.com/crmne/fastframe", tag = "v0.1.7" }
-fastframe-shell = { git = "https://github.com/crmne/fastframe", tag = "v0.1.7" }
-fastframe-tray = { git = "https://github.com/crmne/fastframe", tag = "v0.1.7" }
-keyring-core = "=1.1.0"
+fastframe-fonts = { git = "https://github.com/crmne/fastframe", tag = "v0.20.0" }
+fastframe-icons = { git = "https://github.com/crmne/fastframe", tag = "v0.20.0" }
+fastframe-log = { git = "https://github.com/crmne/fastframe", tag = "v0.20.0" }
+fastframe-shell = { git = "https://github.com/crmne/fastframe", tag = "v0.20.0" }
+fastframe-tray = { git = "https://github.com/crmne/fastframe", tag = "v0.20.0" }
+keyring-core = "=1.1.1"
 # The app icon, from the logo's SVG; the version egui_extras already renders with.
 resvg = { version = "=0.45.1", default-features = false }
 log = "=0.4.35"
@@ -46,7 +46,7 @@ sha2 = "=0.11.3"
 
 # macOS goes through UserNotifications or Script Editor (`notify.rs`).
 [target.'cfg(not(target_os = "macos"))'.dependencies]
-notify-rust = "=4.19.0"
+notify-rust = "=4.19.1"
 
 [target.'cfg(unix)'.dependencies]
 libc = "=0.2.192"
