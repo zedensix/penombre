@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.8.72](https://github.com/zedensix/penombre/compare/v1.8.71...v1.8.72) (2026-12-26)
+
+### Bug Fixes
+
+* **desktop:** pair an empty folder with the whole place by default ([ce1865c](https://github.com/zedensix/penombre/commit/ce1865cf4f23dbfc0dfc2d3fc371f49ac3900704))
+* **deps:** land the Renovate backlog, hold what Bun and fastframe block (#176) ([af03915](https://github.com/zedensix/penombre/commit/af0391552b278719387b07142a0c0b6945dfa559))
+
+### Documentation
+
+* correct the document formats in the README (#182) ([cf7b58e](https://github.com/zedensix/penombre/commit/cf7b58e3c77b746b395123ded85adad49570ed3b))
+
 ## [1.8.71](https://github.com/zedensix/penombre/compare/v1.8.70...v1.8.71) (2026-11-13)
 
 ### Bug Fixes
