@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.73](https://github.com/zedensix/penombre/compare/v1.8.72...v1.8.73) (2026-12-29)
+
+### Bug Fixes
+
+* **deps:** update ktor monorepo to v3.6.3 (#183) ([45ce1de](https://github.com/zedensix/penombre/commit/45ce1defe1c773fb730989c40be0a3262abfb2c5))
+* **deps:** update rust crate serde to v1.0.230 (#184) ([a502522](https://github.com/zedensix/penombre/commit/a5025223429835e9f16a3f0cade249b1a818c82f))
+
 ## [1.8.72](https://github.com/zedensix/penombre/compare/v1.8.71...v1.8.72) (2026-12-26)
 
 ### Bug Fixes
