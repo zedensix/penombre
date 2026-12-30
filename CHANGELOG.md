@@ -1,5 +1,7 @@
 # Changelog
 
+## [1.8.74](https://github.com/zedensix/penombre/compare/v1.8.73...v1.8.74) (2026-12-30)
+
 ## [1.8.73](https://github.com/zedensix/penombre/compare/v1.8.72...v1.8.73) (2026-12-29)
 
 ### Bug Fixes
