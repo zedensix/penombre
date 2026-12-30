@@ -2,7 +2,7 @@
 bun = "1.5.0"
 go = "1.27.5"
 # The desktop app: apps/desktop/Cargo.toml's `rust-version`, and the rclone it drives.
-rust = { version = "1.99.1", components = "rustfmt,clippy" }
+rust = { version = "1.101.0", components = "rustfmt,clippy" }
 rclone = "1.76.1"
 # The mobile app: Gradle runs on this JDK (AGP 9 needs 17+; Android Studio
 # bundles 21), and xcodegen writes the iOS host project from its project.yml.
