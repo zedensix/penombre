@@ -13,7 +13,7 @@ android-sdk = "23.0"
 # Drives the app on the emulator and the simulator for `mobile:e2e`.
 maestro = "cli-2.10.0"
 # Rasterizes the logo for `mise run icons`.
-resvg = "0.49.0"
+resvg = "0.51.0"
 
 [env]
 # Not the plugin's own versioned folder, which a tools bump would empty.
